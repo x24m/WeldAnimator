@@ -1,16 +1,16 @@
 --here is the animation format specification (wip)
 return {
-    --optional:
-    Looped = true, --all of these properties are optional defaults for this animation
-    PlaybackSpeed = 2,
-    Priority = 1,
-    Weight = 1,
+    --optional: --all of these properties are optional defaults for this animation
+    looped = true, --the convention is that snake_case properties are internal and only to be accessed by methods inside the unfinished AnimationTrack class
+    priority = 1,
+    weight = 1,
+    PlaybackSpeed = 2, --PascalCase properties are allowed to be modified without a method without issue
     
     --required:
-    Keyframes = {
+    keyframes = {
         [0] = { --time of keyframes cannot be below 0.
             RightArm = CFrame.new(0, 0.5, -1) * CFrame.Angles(math.rad(90), 0, 0),
-            LeftArm = CFrame.identity,
+            LeftArm = CFrame.identity, --the keys here will be used to change the transform of the weld you declare with your WeldsDictionary when constructing an Animator (WeldsDictionary looks like so: {[string] : Weld})
             LeftLeft = CFrame.identity,
             RightLeg = CFrame.identity
         },
